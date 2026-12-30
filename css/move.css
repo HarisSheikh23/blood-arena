@@ -1,0 +1,142 @@
+/* Everything that moves. Only used while <html> has the class "move"; without it the page is the calm one of site.css.
+   --t is written by js/main.js: how far a pinned section has been scrolled, 0 to 1. */
+
+/* the first cut: two black halves come apart along a blade of light */
+.move .cut { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; animation: gone 0s 1.25s forwards; }
+.move .cut i { position: absolute; inset: -30% -40%; background: var(--lacquer); }
+.move .cut i:nth-child(1) { clip-path: polygon(0 0, 100% 0, 100% 34%, 0 66%); animation: cut-a .8s .32s cubic-bezier(.7,0,.2,1) both; }
+.move .cut i:nth-child(2) { clip-path: polygon(0 66%, 100% 34%, 100% 100%, 0 100%); animation: cut-b .8s .32s cubic-bezier(.7,0,.2,1) both; }
+.move .cut b { position: absolute; left: 50%; top: 50%; width: 220vmax; height: 2px; margin: -1px 0 0 -110vmax; rotate: var(--slant, -36deg); background: linear-gradient(90deg, transparent 20%, #fff6dc 45%, #f3d592 60%, transparent 82%); animation: cut-line .7s cubic-bezier(.6,0,.2,1) both; }
+@keyframes cut-a { to { translate: -14% -62%; } }
+@keyframes cut-b { to { translate: 14% 62%; } }
+@keyframes cut-line { 0% { scale: 0 1; translate: -60vmax 0; } 50% { scale: 1 1; translate: 0; opacity: 1; } 100% { scale: 1 0; opacity: 0; } }
+@keyframes gone { to { visibility: hidden; } }
+.move .logo { animation: logo .5s .42s cubic-bezier(.1,.9,.2,1) backwards; }
+@keyframes logo { from { opacity: 0; scale: 1.5; filter: brightness(3); } }
+.move .hook { animation: rise .5s .7s cubic-bezier(.1,.9,.2,1) backwards; }
+@keyframes rise { from { opacity: 0; translate: 0 18px; } }
+
+/* light runs along the download blade */
+.move .dl::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgb(255 236 190 / .34) 50%, transparent 60%) 130% 0 / 260% 100% no-repeat; mask: url(../img/button.webp) center / 100% 100% no-repeat; mix-blend-mode: screen; animation: sheen 4.5s 1.6s infinite; pointer-events: none; }
+@keyframes sheen { 0% { background-position: 130% 0; } 22%, 100% { background-position: -40% 0; } }
+
+/* ash and rain over the dark parts */
+.move .air { display: block; position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 2; pointer-events: none; }
+
+/* titles are cut into the page, letter by letter */
+.move .letters { display: inline-block; white-space: nowrap; }
+.move .letters i { display: inline-block; font-style: normal; clip-path: polygon(-20% -20%, 120% -20%, 120% -20%, -20% -20%); translate: 0 .35em; transition: clip-path .55s cubic-bezier(.2,.8,.2,1), translate .55s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 28ms); }
+.move .seen .letters i, .move .seen.letters i { clip-path: polygon(-20% -20%, 120% -20%, 120% 130%, -20% 130%); translate: 0; }
+
+/* a phone's address bar comes and goes: pictures fill the screen without it, words stay above where the screen ends with it */
+.move { --bar: 0px; }
+@supports (height: 100lvh) { .move { --bar: calc(100lvh - 100svh); } }
+.move [data-pin] .pin { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+
+/* the face-off: scrolling plays it */
+.move .face { height: 620vh; }
+.move .face-view { position: absolute; inset: 0 0 auto; height: calc((100% - var(--bar)) * .74); }
+.move .face-view img, .move .face-view canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.move .face-view img { opacity: 0; }
+.move .face:not(.ready) .face-view img { opacity: 1; }
+.move .face-view::after { content: ""; position: absolute; inset: 55% 0 -2px; background: linear-gradient(transparent, var(--lacquer) 96%); }
+.move .face-words { display: block; position: absolute; left: 0; right: 0; bottom: calc(11% + var(--bar)); height: 24%; }
+.move .face-words p { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; font-family: var(--title); line-height: 1; opacity: var(--o, 0); translate: calc(var(--e, 1) * 70px) 0; }
+.move .face-words p:nth-child(2) { translate: calc(var(--e, 1) * -70px) 0; }
+.move .face-words b { font-weight: 400; font-size: clamp(3.6rem, 19vw, 9rem); }
+.move .face-words span { margin-top: 10px; font-size: clamp(1.4rem, 6vw, 2.2rem); color: var(--gold); }
+.move .face-words .fight-word { translate: 0; scale: calc(1 + var(--e, 1) * 1.6); }
+.move .fight-word b { font-size: clamp(5rem, 30vw, 13rem); color: var(--gold-hi); }
+.move .flash { display: block; position: absolute; inset: 0; background: #fff1cd; opacity: var(--f, 0); pointer-events: none; }
+
+/* the film opens like an eye */
+.move .film-frame { overflow: hidden; }
+.move .film-frame::before, .move .film-frame::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; height: 36%; background: var(--lacquer); will-change: transform; pointer-events: none; }
+.move .film-frame::before { top: 0; transform-origin: 0 0; transform: scaleY(calc(1 - var(--v, 1))); }
+.move .film-frame::after { bottom: 0; transform-origin: 0 100%; transform: scaleY(calc(1 - var(--v, 1))); }
+.move .film-btn { z-index: 2; }
+
+/* how a duel is won: full pictures that lay themselves over each other */
+.move .fight { padding-bottom: 0; }
+.move .fight .wrap { padding-inline: 0; width: 100%; max-width: none; }
+.move .fight h2 { padding-inline: var(--side); }
+.move .steps { display: block; }
+.move .steps li { position: sticky; top: 0; display: block; height: 100vh; height: 100lvh; overflow: hidden; background: var(--lacquer); }
+.move .steps li:nth-child(n) video { position: absolute; inset: 0; width: 100%; height: 76%; margin: 0; aspect-ratio: auto; object-fit: cover; }
+.move .steps li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 42%, var(--lacquer) 74%); }
+.move .steps li::before { content: ""; position: absolute; z-index: 2; inset: 0; background: var(--lacquer); opacity: calc(var(--b, 0) * .85); will-change: opacity; pointer-events: none; }
+.move .steps li > div { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(max(12%, 112px) + var(--bar)); padding-inline: var(--side); }
+.move .steps h3 { font-size: clamp(2.6rem, 12vw, 6rem); color: var(--bone); }
+.move .steps p { opacity: 0; translate: 0 20px; transition: opacity .5s .25s, translate .5s .25s cubic-bezier(.2,.8,.2,1); }
+.move .steps .seen p { opacity: 1; translate: 0; }
+
+/* six fighters, alive; each one is cut away for the next */
+.move .fighters { height: 640vh; padding: 0; overflow: visible; }
+.move .fighters .wrap { width: 100%; max-width: none; position: absolute; z-index: 20; top: max(20px, 3.4vh); left: 0; right: 0; }
+.move .fighters h2 { font-size: clamp(1.5rem, 6.4vw, 2.4rem); }
+.move .fighters .lead { display: none; }
+.move .cast { display: block; position: absolute; inset: 0; margin: 0; padding: 0; width: 100%; max-width: none; overflow: hidden; }
+.move .cast li { position: absolute; top: 0; bottom: 0; left: -60%; width: 220%; overflow: hidden; background: var(--lacquer); visibility: var(--vis, hidden); will-change: transform; }
+.move .cast .w { position: absolute; top: 0; bottom: 0; left: 27.2727%; width: 45.4546%; will-change: transform; }
+.move .cast .art { position: absolute; inset: 0 0 calc(max(31%, 262px) + var(--bar)); margin: 0; aspect-ratio: auto; }
+.move .cast .art::before, .move .cast .bg, .move .cast .cutout { display: none; }
+.move .cast .live { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.move .cast .art::after { display: block; content: ""; inset: auto 0 -1px; height: 24%; border: 0; mask: none; background: linear-gradient(transparent, var(--lacquer) 94%); }
+.move .cast h3, .move .cast .arm, .move .cast .w > p:last-child { position: absolute; z-index: 2; left: var(--side); right: var(--side); margin: 0; opacity: var(--in, 1); will-change: transform, opacity; }
+.move .cast h3 { bottom: calc(max(25%, 196px) + var(--bar)); font-size: clamp(3.6rem, 18.5vw, 9rem); line-height: .9; translate: calc((1 - var(--in, 1)) * 34vw) 0; }
+.move .cast .arm { bottom: calc((max(25%, 196px) + var(--bar)) - 1.9em); font-size: 1.5rem; translate: calc((1 - var(--in, 1)) * 18vw) 0; }
+.move .cast .w > p:last-child { bottom: calc((max(25%, 196px) + var(--bar)) - 6.6em); height: 2.8em; font-size: 1.06rem; line-height: 1.4; max-width: 30ch; }
+.move .count { position: absolute; z-index: 20; right: var(--side); top: max(20px, 3.4vh); width: 92px; height: 34px; }
+.move .count i { position: absolute; bottom: 0; width: 9px; height: 2px; background: var(--gold); opacity: .4; left: calc(var(--n) * 15px); transition: height .25s, opacity .25s; }
+.move .count i.on { height: 26px; opacity: 1; }
+
+/* side by side: the painting comes nearer */
+.move .together { height: auto; padding-top: 0; }
+.move .together-art { transform-origin: 45% 20%; transform: scale(calc(1.28 - var(--s, 1) * .28)); will-change: transform; mask: none; }
+.move .together::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; aspect-ratio: 1 / 1; background: linear-gradient(var(--lacquer), transparent 9%, transparent 68%, var(--lacquer) 99%); pointer-events: none; }
+.move .together .wrap { position: relative; z-index: 2; }
+.move .together { overflow: clip; }
+.move .together dl > div { opacity: 0; translate: -26px 0; transition: opacity .5s, translate .6s cubic-bezier(.2,.8,.2,1); }
+.move .together dl > .seen { opacity: 1; translate: 0; }
+
+/* twelve arenas: a flight through all of them */
+.move .arenas { height: 760vh; padding: 0; }
+.move .arenas .pin { width: 100%; max-width: none; padding: 0; }
+.move .arenas h2 { position: absolute; z-index: 40; top: max(20px, 3.4vh); left: var(--side); font-size: clamp(1.5rem, 6.4vw, 2.4rem); }
+/* the pictures of the list are painted into one canvas; the list itself stays for screen readers */
+.move .flight { position: absolute; inset: 0; width: 100%; height: 100%; }
+.move .places { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.move .arenas .pin::after { content: ""; position: absolute; z-index: 30; inset: 60% 0 0; background: linear-gradient(transparent, rgb(8 4 5 / .9)); pointer-events: none; }
+.move .arenas .pin::before { content: ""; position: absolute; z-index: 30; inset: 0 0 auto; height: 22%; background: linear-gradient(rgb(8 4 5 / .85), transparent); pointer-events: none; }
+.move .place-name { position: absolute; z-index: 40; left: 0; right: 0; bottom: calc(max(13%, 104px) + var(--bar)); display: grid; justify-items: center; font-size: clamp(1.75rem, 8vw, 3.8rem); }
+
+/* install: blood runs down from step to step */
+.move .how { position: relative; }
+.move .how::before { content: ""; position: absolute; left: 14px; top: 52px; bottom: 40px; width: 2px; background: linear-gradient(var(--blood), #5a080a); transform-origin: 0 0; scale: 1 var(--run, 0); }
+.move .how li::before { background: var(--lacquer-2); padding-bottom: 6px; color: #55302e; transition: color .3s, scale .4s cubic-bezier(.1,1.6,.4,1); }
+.move .how li.seen::before { color: #c5181c; scale: 1.12; }
+.move .how li > * { opacity: .25; transition: opacity .45s; }
+.move .how li.seen > * { opacity: 1; }
+
+@media (min-width: 760px) { .move .together::before { aspect-ratio: 2.1 / 1; } }
+@media (min-aspect-ratio: 1/1) {
+  .move .face-view { height: 100%; }
+  .move .face-words { bottom: 4%; height: 34%; }
+  .move .face-words p:not(.fight-word) { justify-items: end; left: auto; right: var(--side); }
+  .move .face-words b { font-size: clamp(3.6rem, 9vw, 9rem); }
+  .move .face-view::after { inset: 0; background: linear-gradient(transparent 60%, rgb(8 4 5 / .85)); }
+  .move .steps li:nth-child(n) video { height: 100%; }
+  .move .steps li::after { background: linear-gradient(90deg, rgb(8 4 5 / .92), rgb(8 4 5 / .62) 34%, transparent 62%); }
+  .move .steps li > div { right: 56%; bottom: 14%; }
+  .move .cast .art { inset: 0 0 0 38%; }
+  .move .cast .art::after { inset: 0; height: auto; background: linear-gradient(90deg, var(--lacquer), transparent 26%, transparent 78%, var(--lacquer)); }
+  .move .cast h3 { bottom: 40%; font-size: clamp(4rem, 10vw, 10rem); }
+  .move .cast .arm { bottom: calc(40% - 2em); font-size: 1.9rem; }
+  .move .cast .w > p:last-child { bottom: calc(40% - 8em); font-size: 1.2rem; }
+  .move .place-name { bottom: 8%; }
+  .move .how::before { display: none; }
+}
+
+/* when the address bar goes, the words slide down to the edge */
+.move .face-view, .move .cast .art { transition: height .25s, bottom .25s; }
+.move .face-words, .move .steps li > div, .move .cast h3, .move .cast .arm, .move .cast .w > p:last-child, .move .place-name { transition: bottom .25s; }

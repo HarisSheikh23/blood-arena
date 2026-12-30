@@ -1,0 +1,9 @@
+.text-head { padding: 26px var(--side) 0; } .text-head img { width: 210px; }
+.text { max-width: 760px; margin: 0 auto; padding: 26px var(--side) 90px; }
+.text h1 { font: 400 clamp(2.6rem, 11vw, 4.4rem)/1.05 var(--title); margin-bottom: 18px; }
+.text h2 { font-size: clamp(1.5rem, 6vw, 2rem); color: var(--gold-hi); margin: 44px 0 10px; }
+.text ul { padding-left: 1.15em; } .text li { margin: 8px 0; } .text li::marker { color: var(--gold); }
+.text p + p { margin-top: 12px; } .text a { overflow-wrap: anywhere; }
+.text mark { background: #4a2a06; color: #ffe3a6; padding: 1px 5px; }
+.text .draft { background: #240708; padding: 16px 18px; }
+.text pre { white-space: pre-wrap; font: 400 .84rem/1.5 var(--body); color: var(--ash); background: var(--lacquer-2); padding: 16px; max-height: 380px; overflow: auto; }

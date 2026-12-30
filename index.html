@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blood Arena: sword duels for Android</title>
+<meta name="description" content="Fast 1v1 and 2v2 sword duels on your phone. Strike in time, deflect, break their posture, finish them. Free beta for Android.">
+<meta name="theme-color" content="#080405">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blood Arena: strike in time or bleed">
+<meta property="og:description" content="Fast 1v1 and 2v2 sword duels on your phone. Free beta for Android.">
+<meta property="og:url" content="https://harissheikh23.github.io/blood-arena/">
+<meta property="og:image" content="https://harissheikh23.github.io/blood-arena/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Blood Arena logo beside a katana under a red moon">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/MetalMania.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/move.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('move');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<div class="stage" aria-hidden="true">
+  <picture>
+    <source media="(min-aspect-ratio: 1/1)" srcset="img/still-wide.webp" type="image/webp">
+    <img src="img/still-tall.webp" alt="" fetchpriority="high">
+  </picture>
+  <canvas id="scene"></canvas>
+</div>
+<div class="cut" aria-hidden="true"><i></i><i></i><b></b></div>
+<canvas class="air" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<section class="hero" data-scene="hero">
+  <div class="hero-text">
+    <h1><img class="logo" src="img/logo.webp" width="1024" height="321" alt="Blood Arena"></h1>
+    <p class="hook">Strike in time or bleed.</p>
+    <p class="beta">Beta: not the final game</p>
+    <a class="dl" data-dl href="https://github.com/HarisSheikh23/blood-arena/releases/latest/download/BloodArena.apk"><span>Download for Android</span></a>
+    <p class="small under">Free. 1v1 and 2v2 sword duels.<br>Android 8 or newer. From 16 years.</p>
+    <p class="note" data-ios hidden>You are on an iPhone or iPad. There is no iPhone version, the game runs on Android phones only.</p>
+    <p class="note" data-inapp hidden>Nothing happened? Open the menu (three dots) at the top and choose the browser, then tap Download again.</p>
+  </div>
+</section>
+
+<section class="moment" data-scene="moment" aria-label="One moment, one press">
+  <div class="moment-words">
+    <p class="plate"><span>One moment</span></p>
+    <p class="plate late"><span>One press</span></p>
+  </div>
+</section>
+
+<section class="face solid edge" data-pin aria-labelledby="face-h">
+  <div class="pin">
+    <h2 id="face-h" class="sr">Vespera against Kurenai</h2>
+    <div class="face-view">
+      <picture><source media="(min-aspect-ratio: 1/1)" srcset="img/face-wide.webp" type="image/webp"><img src="img/face-tall.webp" alt="Vespera and Kurenai lunge at each other in a burning village, their blades meet and sparks fly" loading="lazy" decoding="async"></picture>
+      <canvas></canvas>
+    </div>
+    <div class="face-words" aria-hidden="true">
+      <p data-from=".04" data-to=".34"><b>Vespera</b><span>Last Grace</span></p>
+      <p data-from=".46" data-to=".72"><b>Kurenai</b><span>Red Thorn</span></p>
+      <p class="fight-word" data-from=".86" data-to="2"><b>Fight</b></p>
+    </div>
+    <i class="flash"></i>
+  </div>
+</section>
+
+<section class="film solid edge">
+  <figure>
+    <div class="film-frame">
+      <video muted loop playsinline preload="none" poster="img/film-wide.webp" data-wide="film/fight-wide.mp4" data-tall="film/fight-tall.mp4" data-poster-tall="img/film-tall.webp" aria-label="Fighters duel with swords: blows, deflects with sparks, and a finisher. No sound."></video>
+      <button class="film-btn" type="button" hidden>Pause</button>
+    </div>
+    <figcaption>Recorded in the game. The camera often stands closer here, and the buttons are hidden.</figcaption>
+  </figure>
+</section>
+
+<section class="duel" data-scene="duel" aria-labelledby="duel-h">
+  <div class="duel-top">
+    <h2 id="duel-h" class="plate"><span>Try one deflect</span></h2>
+    <div class="posture" role="img" aria-label="Enemy posture"><i></i></div>
+  </div>
+  <p class="call plate" role="status"><span></span></p>
+  <div class="duel-low">
+    <p class="duel-say">A blade comes down. Tap once, just before it lands.</p>
+    <button class="btn" id="duel-btn" type="button"><span>Start</span></button>
+  </div>
+  <div class="hurt" aria-hidden="true"></div>
+</section>
+
+<section class="fight solid edge" aria-labelledby="fight-h">
+  <div class="wrap">
+    <h2 id="fight-h">How a duel is won</h2>
+    <ol class="steps">
+      <li><video muted loop playsinline preload="none" data-poster="img/step-strike.webp" data-src="film/step-strike" aria-hidden="true"></video><div><h3>Strike in time</h3><p>Hammering the button is not a plan. When blades touch, there is a short moment. One single press in it is a sharp strike, and it cuts straight through a hammered one.</p></div></li>
+      <li><video muted loop playsinline preload="none" data-poster="img/step-deflect.webp" data-src="film/step-deflect" aria-hidden="true"></video><div><h3>Deflect</h3><p>Block just before the blow lands and you throw it back. Steel on steel, sparks, and now it is your turn.</p></div></li>
+      <li><video muted loop playsinline preload="none" data-poster="img/step-posture.webp" data-src="film/step-posture" aria-hidden="true"></video><div><h3>Break the posture</h3><p>Every fighter has health and posture. Keep up the pressure and the guard breaks. Then they stand open.</p></div></li>
+      <li><video muted loop playsinline preload="none" data-poster="img/step-finish.webp" data-src="film/step-finish" aria-hidden="true"></video><div><h3>Finish it</h3><p>One press on a broken enemy starts the finisher. From the front or from behind.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fighters solid" data-pin aria-labelledby="fighters-h">
+  <div class="pin">
+  <div class="wrap"><h2 id="fighters-h">Six fighters</h2><p class="lead">All equally strong. Each with a weapon and combos of their own.</p></div>
+  <ul class="cast" tabindex="0" aria-label="The six fighters, scroll sideways">
+    <li style="--c:#a51316"><div class="art"><img class="bg" src="img/arena-Temple.webp" alt="" loading="lazy" decoding="async"><video class="live" muted loop playsinline preload="none" data-src="film/live-Kurogane.mp4" data-poster="img/live-Kurogane.webp" aria-hidden="true"></video><img class="cutout" src="img/f-Kurogane.webp" alt="Kurogane, a knight in black armour with a closed helmet" loading="lazy" decoding="async"></div><h3>Kurogane</h3><p class="arm">First Oath</p><p>The black knight who swore the first blood oath.</p></li>
+    <li style="--c:#c98b2e"><div class="art"><img class="bg" src="img/arena-Shrine.webp" alt="" loading="lazy" decoding="async"><video class="live" muted loop playsinline preload="none" data-src="film/live-Kagero.mp4" data-poster="img/live-Kagero.webp" aria-hidden="true"></video><img class="cutout" src="img/f-Kagero.webp" alt="Kagero, a guard in golden armour with a long spear" loading="lazy" decoding="async"></div><h3>Kagero</h3><p class="arm">Moon Reaper</p><p>The last royal guard. The king is long dead.</p></li>
+    <li style="--c:#6d86a3"><div class="art"><img class="bg" src="img/arena-Crypt.webp" alt="" loading="lazy" decoding="async"><video class="live" muted loop playsinline preload="none" data-src="film/live-Aldric.mp4" data-poster="img/live-Aldric.webp" aria-hidden="true"></video><img class="cutout" src="img/f-Aldric.webp" alt="Aldric, a knight in spiked steel armour" loading="lazy" decoding="async"></div><h3>Aldric</h3><p class="arm">Gravewarden</p><p>He died guarding a tomb. He stood up again.</p></li>
+    <li style="--c:#d8c39a"><div class="art"><img class="bg" src="img/arena-Goddess.webp" alt="" loading="lazy" decoding="async"><video class="live" muted loop playsinline preload="none" data-src="film/live-Vespera.mp4" data-poster="img/live-Vespera.webp" aria-hidden="true"></video><img class="cutout" src="img/f-Vespera.webp" alt="Vespera, a silver-haired warrior with winged armour" loading="lazy" decoding="async"></div><h3>Vespera</h3><p class="arm">Last Grace</p><p>She fell from heaven and kept her sword.</p></li>
+    <li style="--c:#7fb4c9"><div class="art"><img class="bg" src="img/arena-Necropolis.webp" alt="" loading="lazy" decoding="async"><video class="live" muted loop playsinline preload="none" data-src="film/live-Yukina.mp4" data-poster="img/live-Yukina.webp" aria-hidden="true"></video><img class="cutout" src="img/f-Yukina.webp" alt="Yukina, a queen with a tall crown of ice over her eyes" loading="lazy" decoding="async"></div><h3>Yukina</h3><p class="arm">Winter's Tear</p><p>Her kingdom froze. Her heart went first.</p></li>
+    <li style="--c:#b3122f"><div class="art"><img class="bg" src="img/arena-Village.webp" alt="" loading="lazy" decoding="async"><video class="live" muted loop playsinline preload="none" data-src="film/live-Kurenai.mp4" data-poster="img/live-Kurenai.webp" aria-hidden="true"></video><img class="cutout" src="img/f-Kurenai.webp" alt="Kurenai, a masked fighter with red hair" loading="lazy" decoding="async"></div><h3>Kurenai</h3><p class="arm">Red Thorn</p><p>She dances. Others bleed.</p></li>
+  </ul>
+  </div>
+</section>
+
+<section class="together solid" data-pin aria-labelledby="together-h">
+  <img class="together-art" srcset="img/together-tall.webp 800w, img/together.webp 1536w" sizes="(max-width: 759px) 50vw, 100vw" src="img/together.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Aldric and Kurenai stand back to back in the rain, blades drawn">
+  <div class="wrap">
+    <h2 id="together-h">Alone or side by side</h2>
+    <dl>
+      <div><dt>1v1</dt><dd>Find an opponent online and fight for your rating, or call a friend to a private duel.</dd></div>
+      <div><dt>2v2</dt><dd>All four fight at the same time. Your mate falls? Once a round you can kneel down and pull them back up.</dd></div>
+      <div><dt>Voice</dt><dd>Talk to your team, or to everybody in the match.</dd></div>
+      <div><dt>Against the AI</dt><dd>Practise alone, also without internet. Or take a friend and fight two AI enemies.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="arenas solid" data-pin aria-labelledby="arenas-h">
+  <div class="pin wrap">
+    <h2 id="arenas-h">Twelve arenas</h2>
+    <ul class="places">
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Temple-tall.webp" type="image/webp"><img src="img/arena-Temple.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>Blood Temple</h3></li>
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Canal-tall.webp" type="image/webp"><img src="img/arena-Canal.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>Canal Town</h3></li>
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Shrine-tall.webp" type="image/webp"><img src="img/arena-Shrine.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>Shrine in the Clouds</h3></li>
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Goddess-tall.webp" type="image/webp"><img src="img/arena-Goddess.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>Goddess Temple</h3></li>
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Crypt-tall.webp" type="image/webp"><img src="img/arena-Crypt.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>Ruined Crypt</h3></li>
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Necropolis-tall.webp" type="image/webp"><img src="img/arena-Necropolis.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>Necropolis</h3></li>
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Dragon-tall.webp" type="image/webp"><img src="img/arena-Dragon.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>Dragon Cave</h3></li>
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Castle-tall.webp" type="image/webp"><img src="img/arena-Castle.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>White Castle</h3></li>
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Ruins-tall.webp" type="image/webp"><img src="img/arena-Ruins.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>Dark Ruins</h3></li>
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Jungle-tall.webp" type="image/webp"><img src="img/arena-Jungle.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>Jungle Temple</h3></li>
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Village-tall.webp" type="image/webp"><img src="img/arena-Village.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>Burning Village</h3></li>
+      <li><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arena-Cathedral-tall.webp" type="image/webp"><img src="img/arena-Cathedral.webp" width="1600" height="900" loading="lazy" decoding="async" alt=""></picture><h3>Sunken Cathedral</h3></li>
+    </ul>
+  </div>
+</section>
+
+<section class="install solid edge" id="install" data-pin aria-labelledby="install-h">
+  <div class="wrap">
+    <h2 id="install-h">How to install</h2>
+    <p class="lead">This is a beta version, not the final game. We are still working on it. Something may not run right on your phone yet. Tell us on <a href="https://www.instagram.com/blood.arena" rel="noopener">Instagram</a>, it helps a lot.</p>
+    <ol class="how">
+      <li><h3>Download the app</h3><p>It is small, about 84 MB. The file is called BloodArena.apk.</p></li>
+      <li><h3>Allow the install</h3><p>Open the file. Android warns you about apps that do not come from the Play Store. That is normal: Blood Arena is not in the Play Store, the file comes from our page on GitHub. Allow your browser to install apps, then tap Install. You can take that permission back afterwards.</p></li>
+      <li><h3>First start: use Wi-Fi</h3><p>The game now loads the rest, about 630 MB more. You see how far it is.</p></li>
+      <li><h3>Fight</h3><p>From then on the game updates itself. Android may ask you to allow an update.</p></li>
+    </ol>
+    <div class="install-end">
+      <a class="dl" data-dl href="https://github.com/HarisSheikh23/blood-arena/releases/latest/download/BloodArena.apk"><span>Download for Android</span></a>
+      <p class="small">Needs Android 8 or newer. <a href="https://github.com/HarisSheikh23/blood-arena/releases/latest">Newest version on GitHub</a></p>
+      <p class="ios"><strong>iPhone?</strong> There is no iPhone version.</p>
+    </div>
+  </div>
+</section>
+
+<section class="last" data-scene="last">
+  <div class="last-text">
+    <h2 class="plate"><span>Your blade is waiting</span></h2>
+    <a class="dl" data-dl href="https://github.com/HarisSheikh23/blood-arena/releases/latest/download/BloodArena.apk"><span>Download for Android</span></a>
+    <a class="btn" href="https://www.instagram.com/blood.arena" rel="noopener"><span>Instagram</span></a>
+    <!-- Support button: stays hidden until SUPPORT_LINK in js/main.js has an address (Ko-fi or similar). Never beside an ad. -->
+    <a class="btn support" data-support hidden rel="noopener"><span>Support the game</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="solid">
+  <div class="wrap">
+    <p><a href="https://www.instagram.com/blood.arena" rel="noopener">Instagram</a> <a href="privacy.html">Privacy</a> <a href="https://github.com/HarisSheikh23/blood-arena/releases/latest">Newest version</a> <a href="licences.html">Licences</a></p>
+    <p>Blood Arena uses Unreal&reg; Engine. Unreal&reg; is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal&reg; Engine, Copyright 1998 &ndash; 2026, Epic Games, Inc. All rights reserved.</p>
+    <p>Android and Google Play are trademarks of Google LLC. iPhone is a trademark of Apple Inc. This page sets no cookies and does not track you.</p>
+  </div>
+</footer>
+
+<div class="bar" data-bar inert><a class="dl" data-dl href="https://github.com/HarisSheikh23/blood-arena/releases/latest/download/BloodArena.apk"><span>Download for Android</span></a></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
